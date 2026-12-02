@@ -229,8 +229,8 @@ class Game {
     for (let i = 0; i < this.lives; i++) hearts += "♥ ";
     ctx.fillText(hearts.trim(), W - 18, 31);
     ctx.fillStyle = "#5f7396";
-    ctx.font = "15px 'Segoe UI', sans-serif";
-    ctx.fillText("LIVES", W - 18, 58 - 46 + 46 - 34);
+    ctx.font = "14px 'Segoe UI', sans-serif";
+    ctx.fillText("LIVES", W - 24 - this.lives * 24, 31);
   }
 
   drawTitle(ctx) {

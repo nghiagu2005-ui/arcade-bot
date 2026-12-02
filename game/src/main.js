@@ -37,13 +37,15 @@ function preset(kind) {
     game.wave = 1; game.nextWave();
     game.score = 1450;
     game.player.x = 430;
-    for (let i = 0; i < 26; i++) game.update(1 / 30, { left: false, right: false, fire: i % 3 === 0, mouseX: null });
-    game.bolts.push({ x: 430, y: 330, vy: -560 }, { x: 430, y: 400, vy: -560 });
+    for (let i = 0; i < 95; i++) game.update(1 / 30, { left: i % 20 < 10, right: i % 20 >= 10, fire: i % 3 === 0, mouseX: null });
+    game.banner = 0;
+    game.score = 1550;
+    game.bolts.push({ x: game.player.x, y: 330, vy: -560 }, { x: game.player.x, y: 400, vy: -560 });
   } else if (kind === "wave") {
     for (let i = 0; i < 4; i++) game.nextWave();
     game.score = 6200;
     game.lives = 2;
-    for (let i = 0; i < 20; i++) game.update(1 / 30, { left: false, right: false, fire: false, mouseX: null });
+    for (let i = 0; i < 75; i++) game.update(1 / 30, { left: false, right: false, fire: i % 4 === 0, mouseX: null });
     game.banner = 2.2;
   } else if (kind === "over") {
     game.score = 12800;
